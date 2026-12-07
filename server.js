@@ -33,8 +33,8 @@ function classify(i) {
   if (!/\b(BIR|Bureau of Internal Revenue|RMC|RMO|RR No|Revenue (Memorandum|Regulations))/i.test(t)) return null;
   let type = null;
   if (/ebirforms|efps|offline package/i.test(t) && /(version|package|unavailab|advisory|outage|downtime)/i.test(t)) type = 'eBIRForms';
-  else if (/(extend|extension|moves?|moved|postpone|deadline)/i.test(t)) type = 'Deadline moved';
-  else if (/\b(RMC|RMO|RR)\b|revenue (memorandum|regulations|order)|circular/i.test(t)) type = 'RMC';
+  else if (/\b(RMC|RMO)\b\s*(No\.?)?\s*\d|\bRR\b\s*(No\.?)?\s*\d|revenue (memorandum|regulations?|order)|circular/i.test(t)) type = 'RMC';
+  else if (/\b(extend\w*|postpon\w*|moves?|moved)\b/i.test(t) && /(deadline|filing|due date|returns?)/i.test(t)) type = 'Deadline moved';
   return type ? { ...i, t: type, b: '' } : null;
 }
 
@@ -57,13 +57,55 @@ async function check() {
   console.log(new Date().toISOString(), 'checked', ok + '/' + SOURCES.length, 'feeds,', items.length, 'items');
 }
 
-const server = http.createServer((q, r) => {
-  const cors = { 'access-control-allow-origin': '*' };
-  if (q.url.split('?')[0] === '/api/updates') {
-    let body = '{"checked":null,"items":[]}'; try { body = fs.readFileSync(DB, 'utf8'); } catch {}
-    r.writeHead(200, { ...cors, 'content-type': 'application/json', 'cache-control': 'max-age=300' }); return r.end(body);
+// ---- Shared client list ----
+// Stored in Supabase (free) so it survives Render sleeping. Set env vars on Render:
+//   SUPABASE_URL, SUPABASE_KEY (service_role key), TEAM_CODE (shared passcode for your team)
+const SB = process.env.SUPABASE_URL, SK = process.env.SUPABASE_KEY, TEAM = process.env.TEAM_CODE;
+const CF = path.join(__dirname, 'clients.json'); // fallback for local testing only
+async function loadC() {
+  if (SB && SK) {
+    const r = await fetch(SB + '/rest/v1/kv?key=eq.clients&select=value', { headers: { apikey: SK, authorization: 'Bearer ' + SK } });
+    if (!r.ok) throw new Error('db ' + r.status);
+    const j = await r.json(); return j[0] ? j[0].value : { rev: 0, clients: [] };
   }
-  const f = path.join(__dirname, 'index.html'); // serves the app itself too
+  try { return JSON.parse(fs.readFileSync(CF, 'utf8')); } catch { return { rev: 0, clients: [] }; }
+}
+async function saveCl(v) {
+  if (SB && SK) {
+    const r = await fetch(SB + '/rest/v1/kv', { method: 'POST', headers: { apikey: SK, authorization: 'Bearer ' + SK, 'content-type': 'application/json', prefer: 'resolution=merge-duplicates' }, body: JSON.stringify([{ key: 'clients', value: v }]) });
+    if (!r.ok) throw new Error('db ' + r.status);
+  } else fs.writeFileSync(CF, JSON.stringify(v));
+}
+let lock = Promise.resolve();
+const body = q => new Promise((ok, no) => { let d = ''; q.on('data', c => { d += c; if (d.length > 2e6) { q.destroy(); no(); } }); q.on('end', () => ok(d)); q.on('error', no); });
+
+const server = http.createServer(async (q, r) => {
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type,x-team-code', 'access-control-allow-methods': 'GET,PUT,OPTIONS' };
+  const send = (c, o) => { r.writeHead(c, { ...cors, 'content-type': 'application/json' }); r.end(JSON.stringify(o)); };
+  const p = q.url.split('?')[0];
+  if (q.method === 'OPTIONS') { r.writeHead(204, cors); return r.end(); }
+  if (p === '/api/updates') {
+    let b = '{"checked":null,"items":[]}'; try { b = fs.readFileSync(DB, 'utf8'); } catch {}
+    r.writeHead(200, { ...cors, 'content-type': 'application/json', 'cache-control': 'max-age=300' }); return r.end(b);
+  }
+  if (p === '/api/clients') {
+    if (TEAM && q.headers['x-team-code'] !== TEAM) return send(401, { error: 'code' });
+    try {
+      if (q.method === 'GET') return send(200, await loadC());
+      if (q.method === 'PUT') {
+        const inp = JSON.parse(await body(q));
+        if (!Array.isArray(inp.clients)) return send(400, { error: 'bad' });
+        let out;
+        await (lock = lock.then(async () => {
+          const cur = await loadC();
+          if (inp.rev !== cur.rev) { out = [409, cur]; return; }
+          const nv = { rev: cur.rev + 1, clients: inp.clients }; await saveCl(nv); out = [200, nv];
+        }).catch(e => { out = [500, { error: String(e.message || e) }]; }));
+        return send(out[0], out[1]);
+      }
+    } catch (e) { return send(500, { error: String(e.message || e) }); }
+  }
+  const f = path.join(__dirname, 'index.html');
   if (fs.existsSync(f)) { r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return fs.createReadStream(f).pipe(r); }
   r.writeHead(404); r.end('Not found');
 });
