@@ -45,8 +45,8 @@ function classify(i) {
 const gs = q => ({ url: gn(q), trusted: true });
 const ARTICLE_SOURCES = [
   gs('site:pwc.com/ph tax'), gs('site:kpmg.com/ph tax'), gs('site:grantthornton.com.ph tax'),
-  gs('site:ey.com/en_ph tax'), gs('site:bir.gov.ph'), gs('site:dof.gov.ph tax'),
-  gs('site:taxumo.com'), gs('site:respicio.ph tax'), gs('site:aureadalaw.com BIR'),
+  gs('site:ey.com/en_ph tax'), gs('site:bir.gov.ph'), gs('site:bir.gov.ph advisory'), gs('site:bir.gov.ph revenue memorandum circular'), gs('site:dof.gov.ph tax'),
+  gs('site:ntrc.gov.ph BIR'), gs('site:lawphil.net BIR'), gs('site:officialgazette.gov.ph BIR'), gs('site:taxumo.com'),
   gs('site:forvismazars.com/ph tax'), gs('site:businessmirror.com.ph BIR tax'),
   gs('site:bworldonline.com BIR tax'), gs('site:pna.gov.ph BIR'), gs('site:tribune.net.ph BIR'),
   { url: gn('Philippines BIR tax'), trusted: false },
@@ -59,7 +59,8 @@ const PHRE = /\b(Philippine\w*|PH|BIR|Manila|DOF|Bureau of Internal Revenue|Fili
 function classifyArticle(i, trusted) {
   if (!TAXRE.test(i.h)) return null;
   if (!trusted && !PHRE.test(i.h)) return null;
-  return { h: i.h, u: i.u, s: i.s, d: i.d, t: /\b(BIR|Bureau of Internal Revenue|RMC|RMO|eFPS|eBIRForms)\b/i.test(i.h) ? 'BIR' : 'Tax' };
+  const off = /Bureau of Internal Revenue|\bBIR\b|Department of Finance|\bDOF\b|NTRC|National Tax Research|Official Gazette|lawphil/i.test(i.s || '');
+  return { h: i.h, u: i.u, s: i.s, d: i.d, t: off ? 'Official' : /\b(BIR|Bureau of Internal Revenue|RMC|RMO|eFPS|eBIRForms)\b/i.test(i.h) ? 'BIR' : 'Tax' };
 }
 
 async function getFeed(url) {
