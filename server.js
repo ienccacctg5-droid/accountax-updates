@@ -38,23 +38,54 @@ function classify(i) {
   return type ? { ...i, t: type, b: '' } : null;
 }
 
+
+// ---- Articles from Philippine tax / accounting sites (updates itself) ----
+// Uses Google News "site:" searches, so no per-site feed address is needed. Add more sites below,
+// or paste direct RSS links (comma separated) into the EXTRA_FEEDS variable on Render.
+const gs = q => ({ url: gn(q), trusted: true });
+const ARTICLE_SOURCES = [
+  gs('site:pwc.com/ph tax'), gs('site:kpmg.com/ph tax'), gs('site:grantthornton.com.ph tax'),
+  gs('site:ey.com/en_ph tax'), gs('site:bir.gov.ph'), gs('site:dof.gov.ph tax'),
+  gs('site:taxumo.com'), gs('site:respicio.ph tax'), gs('site:aureadalaw.com BIR'),
+  gs('site:forvismazars.com/ph tax'), gs('site:businessmirror.com.ph BIR tax'),
+  gs('site:bworldonline.com BIR tax'), gs('site:pna.gov.ph BIR'), gs('site:tribune.net.ph BIR'),
+  { url: gn('Philippines BIR tax'), trusted: false },
+  { url: gn('Philippines tax filing business owners'), trusted: false },
+  { url: gn('Philippines EOPT VAT withholding tax'), trusted: false },
+  ...(process.env.EXTRA_FEEDS || '').split(',').map(u => u.trim()).filter(Boolean).map(u => ({ url: u, trusted: true })),
+];
+const TAXRE = /\b(tax|taxes|taxation|taxpayers?|BIR|VAT|withholding|e-?invoic\w*|EOPT|CREATE MORE|eFPS|eBIRForms|excise|Bureau of Internal Revenue|revenue (memorandum|regulations?))\b/i;
+const PHRE = /\b(Philippine\w*|PH|BIR|Manila|DOF|Bureau of Internal Revenue|Filipino)\b/i;
+function classifyArticle(i, trusted) {
+  if (!TAXRE.test(i.h)) return null;
+  if (!trusted && !PHRE.test(i.h)) return null;
+  return { h: i.h, u: i.u, s: i.s, d: i.d, t: /\b(BIR|Bureau of Internal Revenue|RMC|RMO|eFPS|eBIRForms)\b/i.test(i.h) ? 'BIR' : 'Tax' };
+}
+
+async function getFeed(url) {
+  const r = await fetch(url, { headers: { 'user-agent': 'AccounTAX-updates/1.0' }, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error(r.status);
+  return parseRSS(await r.text());
+}
 async function check() {
-  let db = { checked: null, items: [] };
+  let db = { checked: null, items: [], articles: [] };
   try { db = JSON.parse(fs.readFileSync(DB, 'utf8')); } catch {}
   const seen = new Map(db.items.map(i => [i.u, i]));
-  let ok = 0;
+  const arts = new Map((db.articles || []).map(i => [i.u, i]));
+  let ok = 0, aok = 0;
   for (const url of SOURCES) {
-    try {
-      const r = await fetch(url, { headers: { 'user-agent': 'AccounTAX-updates/1.0' }, signal: AbortSignal.timeout(20000) });
-      if (!r.ok) throw new Error(r.status);
-      parseRSS(await r.text()).map(classify).filter(Boolean).forEach(i => { if (!seen.has(i.u)) seen.set(i.u, i); });
-      ok++;
-    } catch (e) { console.error('feed failed:', url.slice(0, 70), e.message); }
+    try { (await getFeed(url)).map(classify).filter(Boolean).forEach(i => { if (!seen.has(i.u)) seen.set(i.u, i); }); ok++; }
+    catch (e) { console.error('feed failed:', url.slice(0, 70), e.message); }
+  }
+  for (const src of ARTICLE_SOURCES) {
+    try { (await getFeed(src.url)).map(i => classifyArticle(i, src.trusted)).filter(Boolean).forEach(i => { if (!arts.has(i.u)) arts.set(i.u, i); }); aok++; }
+    catch (e) { console.error('article feed failed:', src.url.slice(0, 70), e.message); }
   }
   const cutoff = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
   const items = [...seen.values()].filter(i => i.d >= cutoff).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 60);
-  if (ok) fs.writeFileSync(DB, JSON.stringify({ checked: new Date().toISOString(), items }, null, 1));
-  console.log(new Date().toISOString(), 'checked', ok + '/' + SOURCES.length, 'feeds,', items.length, 'items');
+  const articles = [...arts.values()].filter(i => i.d >= cutoff).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 60);
+  if (ok || aok) fs.writeFileSync(DB, JSON.stringify({ checked: new Date().toISOString(), items, articles }, null, 1));
+  console.log(new Date().toISOString(), 'checked', ok + '/' + SOURCES.length, 'feeds,', items.length, 'items;', aok + '/' + ARTICLE_SOURCES.length, 'article feeds,', articles.length, 'articles');
 }
 
 // ---- Shared client list ----
@@ -85,7 +116,7 @@ const server = http.createServer(async (q, r) => {
   const p = q.url.split('?')[0];
   if (q.method === 'OPTIONS') { r.writeHead(204, cors); return r.end(); }
   if (p === '/api/updates') {
-    let b = '{"checked":null,"items":[]}'; try { b = fs.readFileSync(DB, 'utf8'); } catch {}
+    let b = '{"checked":null,"items":[],"articles":[]}'; try { b = fs.readFileSync(DB, 'utf8'); } catch {}
     r.writeHead(200, { ...cors, 'content-type': 'application/json', 'cache-control': 'max-age=300' }); return r.end(b);
   }
   if (p === '/api/clients') {
@@ -111,4 +142,4 @@ const server = http.createServer(async (q, r) => {
 });
 
 if (require.main === module) { server.listen(PORT, () => console.log('listening on', PORT)); check(); setInterval(check, EVERY); }
-module.exports = { parseRSS, classify };
+module.exports = { parseRSS, classify, classifyArticle };
