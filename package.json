@@ -1,1 +1,6 @@
-{ "name": "accountax-updates", "version": "1.0.0", "scripts": { "start": "node server.js" }, "engines": { "node": ">=18" } }
+{
+  "name": "accountax-reminders",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@netlify/blobs": "^8.1.0" }
+}
