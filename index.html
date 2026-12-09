@@ -531,7 +531,22 @@ textarea.rm-in{min-height:90px;resize:vertical}
 .fo-cap{font-size:12px;color:var(--mu);margin:8px 0 16px}
 .mbx img{max-width:100%;border:1px solid var(--line);border-radius:8px}
 @media(prefers-reduced-motion:reduce){.rp-ic,.rm-badge i,.rp-pop,.rp-ok{animation:none}}
-</style></head><body>
+</style><style>
+.un-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.un-av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 ui-serif,Georgia,serif;color:#fff;background:linear-gradient(135deg,#8b6cf0,#e86fb3)}
+.fs-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.fs-nav{display:flex;align-items:center;gap:10px}
+.fs-sum{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.fs-sum span{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px}
+.fs-f{border-top:1px solid var(--line);padding:6px 0}.fs-f summary{display:flex;gap:14px;align-items:center;cursor:pointer;padding:8px 0}.fs-f summary b{flex:1}.fs-f summary span{font-size:13px;color:var(--mu)}
+.fs-r{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0 8px 14px;border-top:1px dashed var(--line)}.fs-n{flex:1;min-width:120px;font-weight:600}
+.fs-st{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer}.fs-st.on{background:#000;color:#fff;border-color:#000}
+.fs-a{min-width:110px;text-align:right;cursor:pointer;font-weight:700;border-bottom:1px dotted var(--mu)}.fs-a.no{font-weight:400;color:var(--mu)}
+.fs-ed{display:flex;gap:6px;align-items:center}.fs-in{width:120px;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+.rp-t{width:100%;border-collapse:collapse;font-size:14px}.rp-t th,.rp-t td{border:1px solid var(--line);padding:8px 10px;text-align:left}.rp-t th{background:var(--soft);font-size:12px;letter-spacing:.06em}.rp-t .tot td{font-weight:700;background:var(--soft)}
+.em-ok{background:#d9f7e4;color:#0a5a2a;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}.em-q{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:12px}
+.fpm b{color:var(--ink)}@media print{nav,.ftabs,#rp-csv,.rm-row,.btn{display:none!important}}
+.row.sel{outline:2px solid #6a58e0;background:#f3edff}#upc .row{cursor:pointer}
+.rm-gate{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(255,255,255,.35)}body.gated .pg,body.gated .tkr,body.gated footer{filter:blur(9px);pointer-events:none;user-select:none}
+</style>
+</head><body>
 <nav>
 <a class="logo" href="#home">Accoun<em>TAX</em></a>
 <a class="l" href="#home" data-p="home">Today</a>
@@ -540,7 +555,7 @@ textarea.rm-in{min-height:90px;resize:vertical}
 <a class="l" href="#reminders" data-p="reminders">Reminders</a>
 <a class="l" href="#clients" data-p="clients">Clients</a>
 <a class="l" href="#forms" data-p="forms">BIR Forms</a>
-<div class='dd'><button class='ddb' id='ddb' aria-expanded='false'>Resources ▾</button><div class='ddm' id='ddm'><a href='#blog'>Blog Articles</a><a href='#wht'>Withholding Tax Calculator</a><a href='#help'>Help Center</a></div></div>
+<div class='dd'><button class='ddb' id='ddb' aria-expanded='false'>Resources ▾</button><div class='ddm' id='ddm'><a href='#blog'>Blog Articles</a><a href='#wht'>Withholding Tax Calculator</a><a href='#help'>Help Center</a><a href='#reports'>Reports</a><a href='#emails' class='own-only'>Email stock</a></div></div>
 </nav>
 <main>
 <section class="pg" id="p-home">
@@ -566,6 +581,7 @@ textarea.rm-in{min-height:90px;resize:vertical}
 <section class="pg" id="p-dashboard">
 <h2>My profile</h2><p class="mu">Not using clients? Pick how you file and your own deadlines appear on Today.</p>
 <p class="vn">Dates follow the NIRC and BIR rules listed under Deadlines. Last checked December 4, 2026. This is a planning aid, so confirm with the BIR before you file.</p>
+<div class="card" id="un-card" style="margin-top:22px"></div>
 <div id="kpi-prof" style="margin-top:22px"></div>
 <div class="grid2">
 <div class="card stub"><span class="tag">Your next deadline</span>
@@ -574,6 +590,7 @@ textarea.rm-in{min-height:90px;resize:vertical}
 <div style="margin-top:18px;font-weight:700">I file as</div><div id="cls"></div></div>
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2>Next 90 days</h2><div class="s" id="cnt"></div></div><a class="btn g" href="#deadlines">View all</a></div>
 <div id="upc" style="margin-top:8px"></div></div></div>
+<div class="card" id="fs-card" style="margin-top:24px"></div>
 </section>
 
 <section class="pg" id="p-deadlines">
@@ -639,6 +656,8 @@ textarea.rm-in{min-height:90px;resize:vertical}
 <details class='fq'><summary>Where is my data saved?</summary><p>Only in this browser. Clearing site data or switching browsers resets your choices.</p></details>
 </div></section>
 
+<section class="pg" id="p-reports"><h2 style="font-size:clamp(28px,5vw,40px);letter-spacing:-1px">Reports</h2><p class="mu">Filing status and amounts per client and per month. Download as CSV or print.</p><div class="card" id="rep-body" style="margin-top:16px"></div></section>
+<section class="pg" id="p-emails"><h2 style="font-size:clamp(28px,5vw,40px);letter-spacing:-1px">Email stock</h2><p class="mu">Owner view of queued emails, sent updates and subscribers.</p><div class="card" id="em-body" style="margin-top:16px"></div><div class="card" id="sub-body" style="margin-top:16px"></div></section>
 <section class="pg" id="p-reminders"></section>
 <p class="note">Preview: deadlines are generated by rules in this page and your choices are saved only in this browser. eFPS filers get staggered e-file dates by group (A–E) and pay by the 15th; your group is set by the BIR, so check yours. Weekend dates and the national holidays in this page's list roll the due date to the next business day (the list is partial and excludes one-off proclamations). Corporations: set your fiscal year-end. 1702Q is due 60 days after each of the first three quarters and 1702 on the 15th of the fourth month after year-end. Confirm dates and forms with the BIR before filing. Nothing here files or pays anything.</p>
 </main>
@@ -871,6 +890,30 @@ function render() {
   try { renderClients(); } catch (e) {}
 }
 let NX = null;
+let SELID = null;
+function applySel() {
+  const root = document.getElementById("p-dashboard");
+  if (!root) return;
+  const list = pending();
+  const f = SELID && list.find(x => x.id === SELID);
+  if (SELID && !f) SELID = null;
+  root.querySelectorAll("#upc .row").forEach(r => { const b = r.querySelector("[data-id]"); r.classList.toggle("sel", !!(f && b && b.dataset.id === f.id)); });
+  if (!f) { root.querySelectorAll(".stub .tag").forEach(e => e.textContent = "Your next deadline"); return; }
+  root.querySelectorAll(".hn").forEach(e => e.textContent = f.code + " — " + FORMS[f.code][0]);
+  root.querySelectorAll(".hd").forEach(e => e.textContent = f.p);
+  root.querySelectorAll(".hdt").forEach(e => e.textContent = "Due " + fmt(f.at));
+  root.querySelectorAll(".stub .tag").forEach(e => e.textContent = f === list[0] ? "Your next deadline" : "Selected deadline · tap it again to go back");
+  const sec = Math.max(0, Math.floor((f.at - Date.now()) / 1000)), n = [Math.floor(sec / 86400), Math.floor(sec % 86400 / 3600), Math.floor(sec % 3600 / 60), sec % 60], u = ["days", "hours", "min", "sec"];
+  root.querySelectorAll(".cdbox").forEach(e => e.innerHTML = n.map((v, i) => `<div><b>${String(v).padStart(2, "0")}</b><span>${u[i]}</span></div>`).join(""));
+}
+document.addEventListener("click", e => {
+  const row = e.target.closest("#upc .row");
+  if (!row || e.target.closest("button,a")) return;
+  const b = row.querySelector("[data-id]");
+  if (!b) return;
+  SELID = SELID === b.dataset.id ? null : b.dataset.id;
+  render();
+});
 function tick() {
   const _0x444dbb = NX;
   if (_0x444dbb && _0x444dbb.at <= Date.now()) {
@@ -887,6 +930,7 @@ function tick() {
   const _0x2638c2 = ["days", "hours", "min", "sec"];
   const _0x49a362 = _0x20b2f0.map((_0x21deb7, _0xe59e16) => `<div><b>${String(_0x21deb7).padStart(2, "0")}</b><span>${_0x2638c2[_0xe59e16]}</span></div>`).join("");
   _0xafb4f2.forEach(_0x1129ac => _0x1129ac.innerHTML = _0x49a362);
+  try { applySel(); } catch (e) {}
 }
 document.addEventListener("click", _0x5729f5 => {
   const _0x23f73a = _0x5729f5.target.closest("[data-c]");
@@ -1661,14 +1705,14 @@ function route() {
     _0x45edf6 = _0x96490.slice(5);
     _0x96490 = "blog";
   }
-  const _0x52cc52 = ["home", "dashboard", "deadlines", "forms", "blog", "wht", "help", "clients", "reminders"].includes(_0x96490) ? _0x96490 : "home";
+  const _0x52cc52 = ["home", "dashboard", "deadlines", "forms", "blog", "wht", "help", "clients", "reminders", "reports", "emails"].includes(_0x96490) ? _0x96490 : "home";
   showArt(_0x45edf6);
   if (_0x52cc52 === "clients") {
     renderClients();
   }
   document.querySelectorAll(".pg").forEach(_0x53b98b => _0x53b98b.classList.toggle("on", _0x53b98b.id === "p-" + _0x52cc52));
   document.querySelectorAll("nav a.l").forEach(_0x5e7925 => _0x5e7925.classList.toggle("on", _0x5e7925.dataset.p === _0x52cc52));
-  ddb.classList.toggle("on", ["blog", "wht", "help"].includes(_0x52cc52));
+  ddb.classList.toggle("on", ["blog", "wht", "help", "reports", "emails"].includes(_0x52cc52));
   scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
@@ -1711,14 +1755,12 @@ D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest(
 for(var i=0;i<24;i++){var c=D.createElement('i');c.className='fx-c';c.style.left=r.left+r.width/2+'px';c.style.top=r.top+r.height/2+'px';c.style.background=cs[i%4];var a=Math.random()*6.283,v=60+Math.random()*120;c.style.setProperty('--dx',Math.cos(a)*v+'px');c.style.setProperty('--dy',Math.sin(a)*v-40+'px');c.style.setProperty('--rot',Math.random()*720+'deg');B.appendChild(c);setTimeout(function(n){n.remove()},1200,c)}});
 /* BIR form image beside the list */
 var sel='',LP={'1701':'income/1701.pdf','1701Q':'income/1701q.pdf','1702-RT':'income/1702.pdf','1702Q':'income/1702q.pdf','1601-C':'pymnt/1601c.pdf','1604-E':'pymnt/1604e.pdf','1603Q':'pymnt/1603.pdf','2550Q':'vat/2550q.pdf','0605':'pymnt/0605.pdf','2000':'dst/2000.pdf','1800':'ttr/1800.pdf','1801':'ttr/1801.pdf','1901':'app/1901pg1.pdf','1903':'app/1903.pdf'},LB='https://lawphil.net/administ/bir/frms/';
-function fp(code){var fr=D.querySelector('#f-card .fr');if(!fr||!code)return;sel=code;D.querySelectorAll('#f-card .fi').forEach(function(e){e.classList.toggle('fxsel',e.dataset.fm===code)});
+function fp(code){if(window.fpx)return;var fr=D.querySelector('#f-card .fr');if(!fr||!code)return;sel=code;D.querySelectorAll('#f-card .fi').forEach(function(e){e.classList.toggle('fxsel',e.dataset.fm===code)});
 var f=code.replace(/[^A-Za-z0-9-]+/g,'_'),w=D.createElement('div');w.className='fpv';w.innerHTML='<div class="fpt">BIR Form '+code+'</div>';fr.innerHTML='';fr.appendChild(w);
 function note(h){var m=D.createElement('div');m.className='fpm';m.innerHTML=h;w.appendChild(m)}
 function lp(){var T={'1701':'Income Tax Return','1701A':'Income Tax Return','1701Q':'Income Tax Return','1701-MS':'Income Tax Return','1702Q':'Income Tax Return','1702-RT':'Income Tax Return','1702-EX / 1702-MX':'Income Tax Return','0619-E':'Payment/Remittance Forms','0619-F':'Payment/Remittance Forms','1601-EQ':'Payment/Remittance Forms','1601-FQ':'Payment/Remittance Forms','1601-C':'Payment/Remittance Forms','1603Q':'Payment/Remittance Forms','1604-C':'Payment/Remittance Forms','1604-E':'Payment/Remittance Forms','1600-VT':'Payment/Remittance Forms','1600-PT':'Payment/Remittance Forms','0605':'Payment/Remittance Forms','2307':'Certificates','2316':'Certificates','2550Q':'VAT/Percentage Tax Returns','2551Q':'VAT/Percentage Tax Returns','2000':'Documentary Stamp Tax Return','1800':'Transfer Tax Return','1801':'Transfer Tax Return','1901':'Application Forms','1903':'Application Forms'},t=T[code],u='https://www.bir.gov.ph/bir-forms'+(t?'?tab='+encodeURIComponent(t).replace(/%20/g,'+'):'');note('No copy of this form is stored in the app. Get the current version straight from the BIR: <a class=\"btn\" href=\"'+u+'\" target=\"_blank\" rel=\"noopener noreferrer\">Open BIR Form '+code+' on bir.gov.ph</a>')}
 var im=new Image(),n=0;im.alt='BIR Form '+code;im.onload=function(){w.appendChild(im)};im.onerror=function(){if(n++===0){im.src='forms/'+f+'.jpg';return}lp()};im.src='forms/'+f+'.png'}
 var rf=window.renderF||renderF;renderF=function(){rf.apply(this,arguments);var d=FD[ftab];fp(d&&d[0]?d[0][0]:'')};
-D.addEventListener('mouseover',function(e){var i=e.target.closest&&e.target.closest('#f-card .fi[data-fm]');if(i&&i.dataset.fm!==sel)fp(i.dataset.fm)});
-D.addEventListener('focusin',function(e){var i=e.target.closest&&e.target.closest('#f-card .fi[data-fm]');if(i&&i.dataset.fm!==sel)fp(i.dataset.fm)});
 renderF();
 })();
 </script><script>(function(){
@@ -1957,7 +1999,7 @@ async function pushSub(s){
  try{var r=await fetch('/.netlify/functions/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});var j=await r.json();return r.ok?j:{error:j.error||'Server error'}}
  catch(e){return{error:'offline'}}
 }
-async function saveSub(s){LW('accountax_sub',JSON.stringify(s));return pushSub(s)}
+async function saveSub(s){var un0=LS('accountax_username');if(un0&&!s.username)s.username=un0;LW('accountax_sub',JSON.stringify(s));return pushSub(s)}
 function subMsg(r){return r.status==='confirm_sent'?'Check your inbox and tap the confirmation link to start getting reminders.':r.status==='updated'?'Saved.':'Saved on this device. The reminder server could not be reached, so emails will not be sent yet.'}
 var okMail=function(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)};
 function toast(t){var d=document.createElement('div');d.className='rm-toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},3200)}
@@ -1991,6 +2033,39 @@ function popup(force){
  setTimeout(function(){try{G('rp-e').focus()}catch(e){}},400)
 }
 
+function welcomePop(){
+ if(G('rmwel'))return;
+ var m=document.createElement('div');m.className='mdl on';m.id='rmwel';m.setAttribute('aria-hidden','false');
+ m.innerHTML='<div class="mbx rp-pop" style="max-width:420px;text-align:center"><button class="mx" id="wl-x" aria-label="Close">×</button><div class="rp-ic" style="margin:0 auto 14px">✓</div><h3 style="margin:0 0 8px">Welcome to AccounTAX</h3><p style="margin:0 0 16px">Your BIR deadlines, on the record. Your email is confirmed and your reminders are on.</p><button class="btn" id="wl-go">Get started</button></div>';
+ document.body.appendChild(m);
+ var c=function(){m.remove()};G('wl-x').onclick=G('wl-go').onclick=c;m.addEventListener('click',function(e){if(e.target===m)c()});
+ document.addEventListener('keydown',function k(e){if(e.key==='Escape'){c();document.removeEventListener('keydown',k)}})
+}
+var REQUIRE_CONFIRM=true; /* set to false to open the site to everyone again */
+function gateOn(){return REQUIRE_CONFIRM&&!OWN&&!LS('accountax_ok')&&!LS('accountax_subtoken')}
+function renderGate(){
+ var g=G('rmgate');
+ if(!gateOn()){if(g)g.remove();document.body.classList.remove('gated');return}
+ if(g)return;
+ document.body.classList.add('gated');
+ g=document.createElement('div');g.id='rmgate';g.className='rm-gate';
+ var sub=getSub();
+ g.innerHTML='<div class="mbx rp-pop" style="max-width:440px;text-align:center"><div class="rp-ic" style="margin:0 auto 14px">✉</div><h3 style="margin:0 0 8px">Confirm your email to continue</h3>'
+ +'<p style="margin:0 0 14px">Enter the email you registered with. If it is already confirmed, you are in right away on any device. A new email needs a one-time confirmation link.</p>'
+ +'<input class="rm-in" id="gt-e" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="'+X(sub&&sub.email||'')+'">'
+ +'<div class="rm-st" id="gt-s"></div><button class="btn" id="gt-go">Continue</button>'
+ +'<p style="font-size:12px;margin:14px 0 0">Planning aid only. <a href="#" id="gt-own" style="color:inherit">Owner? Unlock</a></p></div>';
+ document.body.appendChild(g);
+ G('gt-own').onclick=function(e){e.preventDefault();ownerLogin()};
+ var go=function(){var v=G('gt-e').value.trim(),st9=G('gt-s');
+  if(!okMail(v)){st9.textContent='Please enter a valid email address.';st9.className='rm-st er';return}
+  G('gt-go').disabled=true;st9.textContent='Sending…';st9.className='rm-st';
+  saveSub({email:v,monthly:true,weekly:true,other:true,at:Date.now()}).then(function(r){G('gt-go').disabled=false;
+   if(r.error){st9.textContent='Could not reach the server. Please try again in a moment.';st9.className='rm-st er'}
+   else if(r.status==='confirmed'||r.confirmed===true){LW('accountax_ok','1');if(r.token)LW('accountax_subtoken',r.token);renderGate();try{renderRm()}catch(e){}toast('Welcome back. Your email is already confirmed.')}
+   else{st9.textContent='New email: check your inbox and tap the confirmation link. It opens the site for you.';st9.className='rm-st ok'}})};
+ G('gt-go').onclick=go;G('gt-e').addEventListener('keydown',function(e){if(e.key==='Enter')go()})
+}
 /* ---------- owner mode ---------- */
 var OWN=SS('accountax_owner')==='1';
 var ohash=function(){return OWNER_HASH||LS('accountax_owner_hash')||''};
@@ -2027,17 +2102,17 @@ function schedule(){
  for(var k=0;k<5;k++){
   var m=n.m+k,y=n.y;while(m>11){m-=12;y++}
   var dim=new Date(Date.UTC(y,m+1,0)).getUTCDate(),sd=Date.UTC(y,m,dim-6);
-  if(sd<today)continue;
+  if(sd<today-SLB)continue;
   var md=monthData(k+1);if(md.rows.length)out.push({at:sd,kind:'Month ahead',what:md.rows.length+' filing'+(md.rows.length===1?'':'s')+' due in '+md.label+': '+md.rows.map(function(r){return r.code}).join(', ')})
  }
  var g={};
  items().forEach(function(f){var k=dkey(f.at);(g[k]=g[k]||{at:f.at,rows:[]}).rows.push(f)});
  Object.keys(g).forEach(function(k){
   var p=mp(g[k].at),due=Date.UTC(p.y,p.m,p.d),sd=due-7*864e5;
-  if(sd<today||sd>horizon)return;
+  if(sd<today-SLB||sd>horizon)return;
   out.push({at:sd,kind:'One week before',what:g[k].rows.map(function(r){return r.code}).join(', ')+' due '+dU(due)})
  });
- return out.sort(function(a,b){return a.at-b.at}).slice(0,8)
+ return out.sort(function(a,b){return a.at-b.at}).slice(0,SLB?30:8)
 }
 function renderRm(){
  var el=G('p-reminders');if(!el)return;
@@ -2100,7 +2175,7 @@ function renderRm(){
   var run=async function(btn,fn){var st4=G('ow-st');btn.disabled=true;st4.textContent='Working…';st4.className='rm-st';try{var t=await fn();st4.textContent=t;st4.className='rm-st ok'}catch(e){st4.textContent='Not done: '+e.message;st4.className='rm-st er'}btn.disabled=false};
   G('ow-stest').onclick=function(){save();var to=G('ow-to').value.trim();if(!okMail(to)){G('ow-st').textContent='Enter the email address to send the test to.';G('ow-st').className='rm-st er';return}run(this,async function(){await srv({action:'test',kind:G('ow-kind').value,to:to,profiles:profiles(),title:G('ow-t').value,msg:G('ow-m').value});return 'Test email sent to '+to+'. Check the inbox (and spam).'})};
   G('ow-dry').onclick=function(){run(this,async function(){var j=await srv({action:'dry-run'});return j.subscribers+' confirmed subscriber(s). Today the daily job would send '+j.would_send.length+' email(s)'+(j.would_send.length?': '+j.would_send.map(function(m){return m.kind+' to '+m.to}).join('; '):'.')})};
-  G('ow-all').onclick=function(){save();if(!confirm('Send this “Other update” to ALL confirmed subscribers who opted in? This cannot be undone.'))return;run(this,async function(){var j=await srv({action:'send-other',kind:'other',title:G('ow-t').value,msg:G('ow-m').value});return 'Sent to '+j.sent+' of '+j.subscribers+' subscriber(s).'+(j.failed&&j.failed.length?' Some failed: '+j.failed[0]:'')})};
+  G('ow-all').onclick=function(){save();if(!confirm('Send this “Other update” to ALL confirmed subscribers who opted in? This cannot be undone.'))return;run(this,async function(){var j=await srv({action:'send-other',kind:'other',title:G('ow-t').value,msg:G('ow-m').value});try{logSent(G('ow-t').value,j.sent)}catch(e){}return 'Sent to '+j.sent+' of '+j.subscribers+' subscriber(s).'+(j.failed&&j.failed.length?' Some failed: '+j.failed[0]:'')})};
   G('ow-prev').onclick=function(){save();pv=G('ow-kind').value;draw();G('rm-fr').scrollIntoView({behavior:'smooth',block:'center'})};
   G('ow-send').onclick=async function(){
    save();var st3=G('ow-st'),to=G('ow-to').value.trim(),c=JP('accountax_mailcfg',{});
@@ -2137,7 +2212,8 @@ function formUI(code){
  if(has){var cp=document.createElement('div');cp.className='fo-cap';cp.textContent='Form copy provided by AccounTAX. The BIR revises forms from time to time, so confirm the current version with the BIR.';var im=mb.querySelector('img');if(im&&im.parentNode)im.parentNode.insertBefore(cp,im.nextSibling)}
  if(!OWN)return;
  var b=document.createElement('div');b.className='fo-box';
- b.innerHTML='<b>Owner: '+(has?'replace or remove':'upload')+' the official form for '+X(code)+'</b><div>Upload a PDF (first 4 pages) or an image (JPG, PNG). It replaces the illustrative layout on the site.</div><input type="file" id="fo-f" accept="application/pdf,image/*"><div><button class="btn g" id="fo-d" '+(has?'':'style="display:none"')+'>Remove uploaded copy</button></div><div class="rm-st" id="fo-s"></div>';
+ b.innerHTML='<b>Owner: '+(has?'replace or remove':'upload')+' the official form for '+X(code)+'</b><div>Upload a PDF (first 4 pages) or an image (JPG, PNG). It appears on the right of the BIR forms list.</div><input type="file" id="fo-f" accept="application/pdf,image/*"><div><button class="btn g" id="fo-d" '+(has?'':'style="display:none"')+'>Remove uploaded copy</button></div><div><button class="btn g" id="fo-x">Download all uploaded copies (for the forms/ folder)</button></div><div class="rm-st" id="fo-s"></div>';
+ mb.appendChild(b);G('fo-x').onclick=function(){Object.keys(UF).forEach(function(k,i){setTimeout(function(){var a=document.createElement('a');a.href=UF[k];a.download=k.replace(/[^A-Za-z0-9-]+/g,'_')+'.jpg';document.body.appendChild(a);a.click();a.remove()},i*350)})};//
  mb.appendChild(b);
  var say=function(t,k){var s=G('fo-s');s.textContent=t;s.className='rm-st '+(k||'')};
  G('fo-f').onchange=async function(){
@@ -2154,7 +2230,149 @@ function formUI(code){
  G('fo-d').onclick=function(){var nu=Object.assign({},UF);delete nu[code];LW('accountax_forms',JSON.stringify(nu));UF=nu;delete FIMG[code];window.showForm(code);toast('Uploaded copy removed')}
 }
 var _sf=window.showForm;
-window.showForm=function(c){_sf(c);try{formUI(c)}catch(e){}};
+window.showForm=function(c){_sf(c);try{G('mbody').querySelectorAll('img,.pv,.cap').forEach(function(x){x.remove()})}catch(e){}try{formUI(c)}catch(e){}if(window.fpx)fpx(c)};
+
+/* ===== v2: payables, reports, email stock, subscribers, form panel ===== */
+var D=document;
+var PHP=function(n){return '₱'+(+n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var AMTME=function(){return JP('accountax_amt_me',{})};
+var isE=function(a){return a===undefined||a===null||a===''};
+function subjects(){
+ if(CL.length)return CL.map(function(c){return{key:c.id,name:c.name,list:(function(){try{return allFor(c)}catch(e){return[]}})(),
+  filed:function(id){return !!((c.filed&&c.filed[id])||st.filed[id])},amt:function(id){return c.amt&&c.amt[id]},
+  setAmt:function(id,v){c.amt=c.amt||{};if(v===null)delete c.amt[id];else c.amt[id]=v;saveC()},
+  setFiled:function(id,b){c.filed=c.filed||{};if(b)c.filed[id]=true;else delete c.filed[id];saveC()}}});
+ var L0=[];try{L0=all()}catch(e){}return[{key:'me',name:'My profile',list:L0,filed:function(id){return !!st.filed[id]},amt:function(id){return AMTME()[id]},
+  setAmt:function(id,v){var a=AMTME();if(v===null)delete a[id];else a[id]=v;LW('accountax_amt_me',JSON.stringify(a));try{renderToday()}catch(e){}},
+  setFiled:function(id,b){if(b)st.filed[id]=true;else delete st.filed[id];save();try{renderToday()}catch(e){}}}]
+}
+function subBy(k){return subjects().filter(function(s){return s.key===k})[0]}
+function monthRows(y,m){var out=[];subjects().forEach(function(s){s.list.forEach(function(f){var p=mp(f.at);if(p.y===y&&p.m===m)out.push({s:s,f:f,code:f.code,id:f.id})})});
+ return out.sort(function(a,b){return a.f.at-b.f.at||a.code.localeCompare(b.code)||a.s.name.localeCompare(b.s.name)})}
+/* --- My profile: monthly filing summary --- */
+var FS=(function(){var n=mp(new Date());return{y:n.y,m:n.m}})();
+function amtCell(s,id){var a=s.amt(id);return '<span class="fs-a'+(isE(a)?' no':'')+'" data-fae="1" data-fk="'+X(s.key)+'" data-fi="'+X(id)+'" title="Click to enter amount payable">'+(isE(a)?'Enter amount':PHP(a))+'</span>'}
+function renderFs(){
+ var box=G('fs-card');if(!box)return;
+ var open={};box.querySelectorAll('details[open]').forEach(function(d){open[d.dataset.fc]=1});
+ var rows=monthRows(FS.y,FS.m),by={},t={n:0,f:0,pay:0,zero:0,blank:0,sum:0};
+ rows.forEach(function(r){var a=r.s.amt(r.id),fl=r.s.filed(r.id);(by[r.code]=by[r.code]||[]).push({r:r,a:a,fl:fl});t.n++;if(fl)t.f++;if(isE(a))t.blank++;else if(+a>0){t.pay++;t.sum+=+a}else t.zero++});
+ var h='<div class="fs-h"><div><h2>Monthly filing summary</h2><div class="s">Filing status and amount payable per client. Click an amount to enter it (0 is fine).</div></div><div class="fs-nav"><button class="btn g" data-fsm="-1" aria-label="Previous month">‹</button><b>'+MOF[FS.m]+' '+FS.y+'</b><button class="btn g" data-fsm="1" aria-label="Next month">›</button></div></div>'
+ +'<div class="fs-sum"><span><b>'+t.n+'</b> filings</span><span><b>'+t.f+'</b> filed</span><span><b>'+(t.n-t.f)+'</b> not yet filed</span><span><b>'+t.pay+'</b> with payment</span><span><b>'+t.zero+'</b> zero payable</span><span><b>'+t.blank+'</b> no amount yet</span><span><b>'+PHP(t.sum)+'</b> total payable</span></div>';
+ if(!rows.length)h+='<p class="mu">No filings fall due this month.</p>';
+ Object.keys(by).forEach(function(c){var L=by[c],f=L.filter(function(x){return x.fl}).length,sum=L.reduce(function(a,x){return a+(+x.a||0)},0);
+  h+='<details class="fs-f" data-fc="'+X(c)+'"'+(open[c]?' open':'')+'><summary><b>BIR Form '+X(c)+'</b><span>'+f+'/'+L.length+' filed</span><span>'+PHP(sum)+'</span></summary>'
+  +L.map(function(x){return '<div class="fs-r"><span class="fs-n">'+X(x.r.s.name)+'</span><button class="fs-st'+(x.fl?' on':'')+'" data-fst="1" data-fk="'+X(x.r.s.key)+'" data-fi="'+X(x.r.id)+'">'+(x.fl?'Filed':'Not yet filed')+'</button>'+amtCell(x.r.s,x.r.id)+'</div>'}).join('')+'</details>'});
+ box.innerHTML=h}
+/* --- My profile: username --- */
+var UNRX=/^[A-Za-z0-9_.]{3,20}$/;
+function renderUn(editing,msg,kind){
+ var b=G('un-card');if(!b)return;var u=LS('accountax_username')||'',sub=getSub(),em=sub&&sub.email||'';
+ var av='<div class="un-av">'+X((u||em||'?').charAt(0).toUpperCase())+'</div>';
+ var info='<div><div class="s">Your identity</div><h2 style="margin:2px 0">'+(u?'@'+X(u):'Choose a username')+'</h2><div class="s">'+(em?X(em):'Not signed in with an email on this device')+'</div></div>';
+ var act=editing?'<div style="flex:1;min-width:220px"><input class="rm-in" id="un-in" maxlength="20" placeholder="username" value="'+X(u)+'" autocomplete="off"><div class="s">3–20 letters, numbers, dot or underscore.</div></div><div><button class="btn" id="un-save">Save</button> <button class="btn g" id="un-cancel">Cancel</button></div>':'<button class="btn g" id="un-edit">'+(u?'Change username':'Choose username')+'</button>';
+ b.innerHTML='<div class="un-row">'+av+info+act+'</div>'+(msg?'<div class="rm-st '+(kind||'')+'" style="margin-top:10px">'+X(msg)+'</div>':'');
+ var e1=G('un-edit');if(e1)e1.onclick=function(){renderUn(true)};
+ var c1=G('un-cancel');if(c1)c1.onclick=function(){renderUn(false)};
+ var sv=G('un-save');if(sv){var go=function(){var v=G('un-in').value.trim();if(!UNRX.test(v))return renderUn(true,'Use 3–20 letters, numbers, dot or underscore.','er');
+   var old=LS('accountax_username')||'';LW('accountax_username',v);var s2=getSub();
+   if(!s2){renderUn(false,'Username saved on this device.','ok');return}
+   s2.username=v;LW('accountax_sub',JSON.stringify(s2));
+   pushSub(s2).then(function(r){
+    if(r&&r.error&&r.error!=='offline'){if(old)LW('accountax_username',old);else{try{localStorage.removeItem('accountax_username')}catch(e){}}var o2=getSub();if(o2){o2.username=old||undefined;LW('accountax_sub',JSON.stringify(o2))}renderUn(true,/taken|exist|409/i.test(r.error)?'That username is already taken. Try another.':'Could not save: '+r.error,'er')}
+    else renderUn(false,r&&r.error==='offline'?'Saved on this device. It will sync when the reminder server is reachable.':'Username saved.','ok')})};
+  sv.onclick=go;G('un-in').addEventListener('keydown',function(e){if(e.key==='Enter')go()});G('un-in').focus()}}
+/* --- Reports --- */
+var RP={tab:'client',y:mp(new Date()).y,c:'',m:'all'};
+function csvDl(name,rows){var t=rows.map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function repData(){
+ var ss=subjects(),det=[],head,disp=[];
+ if(RP.tab==='client'){var s=ss.filter(function(x){return x.key===RP.c})[0]||ss[0];RP.c=s.key;
+  head=['MONTH','BIR FORM','STATUS','AMOUNT REMITTED/PAID'];
+  s.list.filter(function(f){return mp(f.at).y===RP.y}).sort(function(a,b){return a.at-b.at||a.code.localeCompare(b.code)}).forEach(function(f){var a=s.amt(f.id);det.push([MOF[mp(f.at).m],f.code,s.filed(f.id)?'Filed':'Not yet filed',isE(a)?'':(+a).toFixed(2)])});
+  disp=det.slice();return{head:head,det:det,disp:disp,name:'report-'+s.name+'-'+RP.y+'.csv'}}
+ head=['MONTH','BIR FORM','CLIENTS','FILED','AMOUNT REMITTED/PAID'];var dh=['MONTH','BIR FORM','CLIENT','STATUS','AMOUNT REMITTED/PAID'];det.push(dh);
+ var ms=RP.m==='all'?[0,1,2,3,4,5,6,7,8,9,10,11]:[+RP.m];
+ ms.forEach(function(m){var by={};monthRows(RP.y,m).forEach(function(r){var a=r.s.amt(r.id),fl=r.s.filed(r.id),o=by[r.code]=by[r.code]||{n:0,f:0,s:0};o.n++;if(fl)o.f++;o.s+=+a||0;det.push([MOF[m],r.code,r.s.name,fl?'Filed':'Not yet filed',isE(a)?'':(+a).toFixed(2)])});
+  Object.keys(by).forEach(function(c){disp.push([MOF[m],c,by[c].n,by[c].f,by[c].s.toFixed(2)])})});
+ return{head:head,det:det,disp:disp,name:'report-overall-'+(RP.m==='all'?RP.y:MOF[RP.m]+'-'+RP.y)+'.csv',overall:1}}
+function renderRep(){
+ var b=G('rep-body');if(!b)return;var ss=subjects(),d=repData(),yr=mp(new Date()).y,sum=0;
+ var opt=function(v,l,sel){return '<option value="'+X(v)+'"'+(String(v)===String(sel)?' selected':'')+'>'+X(l)+'</option>'};
+ var h='<div class="ftabs"><button class="ftab'+(RP.tab==='client'?' on':'')+'" data-rt="client">Per client</button><button class="ftab'+(RP.tab==='month'?' on':'')+'" data-rt="month">Per month (overall)</button></div><div class="rm-row" style="margin:12px 0">';
+ if(RP.tab==='client')h+='<div><label>Client</label><select class="rm-in" id="rp-c">'+ss.map(function(s){return opt(s.key,s.name,RP.c)}).join('')+'</select></div>';
+ else h+='<div><label>Month</label><select class="rm-in" id="rp-m">'+opt('all','Whole year',RP.m)+MOF.map(function(m,i){return opt(i,m,RP.m)}).join('')+'</select></div>';
+ h+='<div><label>Year</label><select class="rm-in" id="rp-y">'+[yr-1,yr,yr+1].map(function(y){return opt(y,y,RP.y)}).join('')+'</select></div></div>';
+ h+='<div style="overflow-x:auto"><table class="rp-t"><thead><tr>'+d.head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'
+ +(d.disp.length?d.disp.map(function(r){sum+=+r[r.length-1]||0;return '<tr>'+r.map(function(v,i){return '<td'+(i===r.length-1?' style="text-align:right"':'')+'>'+X(i===r.length-1&&v!==''?PHP(v):v)+'</td>'}).join('')+'</tr>'}).join('')+'<tr class="tot"><td colspan="'+(d.head.length-1)+'">Total</td><td style="text-align:right">'+PHP(sum)+'</td></tr>':'<tr><td colspan="'+d.head.length+'" class="mu">No filings for this selection.</td></tr>')+'</tbody></table></div>'
+ +'<div style="margin-top:14px"><button class="btn" id="rp-csv">Download CSV</button> <button class="btn g" onclick="window.print()">Print</button></div>';
+ b.innerHTML=h;
+ var on=function(i,f){var e=G(i);if(e)e.onchange=function(){f(this.value);renderRep()}};
+ on('rp-c',function(v){RP.c=v});on('rp-m',function(v){RP.m=v});on('rp-y',function(v){RP.y=+v});
+ G('rp-csv').onclick=function(){csvDl(d.name,[d.head].concat(d.overall?d.det.slice(1):d.det))}}
+/* --- Email stock + subscribers (owner) --- */
+var SLB=0,DAY=864e5;
+function logSent(title,n){var l=JP('accountax_sentlog',[]);l.push({at:Date.now(),title:title||'Update',n:n});LW('accountax_sentlog',JSON.stringify(l.slice(-30)))}
+function renderEm(){
+ var b=G('em-body'),sb=G('sub-body');if(!b)return;
+ if(!OWN){b.innerHTML='<p class="mu">Owner only. Use the Owner button in the top bar to unlock.</p>';if(sb)sb.innerHTML='';return}
+ SLB=3*DAY;var sc=[];try{sc=schedule()}catch(e){}SLB=0;var now=Date.now(),rows=[];
+ sc.forEach(function(r){rows.push({at:r.at,kind:r.kind,what:r.what,auto:1})});
+ JP('accountax_sentlog',[]).forEach(function(l){rows.push({at:l.at,kind:'Other update',what:l.title+(l.n!=null?' · sent to '+l.n:''),auto:0})});
+ rows=rows.filter(function(r){return r.at>now||now-r.at<3*DAY||(!r.auto&&now-r.at<3*DAY)}).sort(function(a,b){return a.at-b.at});
+ b.innerHTML='<h2 style="font-size:20px">Email stock</h2><div class="s">Queued emails and what was already sent. “Update sent” stays for 3 days, then the row clears so the next update starts fresh.</div>'
+ +(rows.length?'<div style="overflow-x:auto"><table class="rp-t"><thead><tr><th>Date</th><th>Email</th><th>Covers</th><th>Status</th></tr></thead><tbody>'+rows.map(function(r){var sent=r.at<=now,left=Math.max(0,Math.ceil((r.at+3*DAY-now)/DAY));
+  return '<tr><td style="white-space:nowrap">'+X(dU(r.at))+'</td><td>'+X(r.kind)+'</td><td>'+X(r.what)+'</td><td>'+(sent?'<span class="em-ok">Update sent</span><div class="s">clears in '+left+' day'+(left===1?'':'s')+'</div>':'<span class="em-q">Queued</span>')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="mu">Nothing queued or recently sent.</p>');
+ var cached=JP('accountax_sublist',null);
+ sb.innerHTML='<h2 style="font-size:20px">Subscribers</h2><div class="s">Everyone registered for reminders. Needs the reminder server (Netlify) to return the list.</div><div style="margin-top:10px"><button class="btn" id="sb-load">Load subscribers</button> <button class="btn g" id="sb-csv" style="display:none">Download CSV</button></div><div class="rm-st" id="sb-st"></div><div id="sb-list"></div>';
+ var show=function(L,note){var st5=G('sb-st');st5.textContent=L.length+' subscriber'+(L.length===1?'':'s')+(note||'');st5.className='rm-st ok';G('sb-csv').style.display='';
+  G('sb-list').innerHTML='<div style="overflow-x:auto"><table class="rp-t"><thead><tr><th>#</th><th>Username</th><th>Email</th><th>Status</th><th>Joined</th></tr></thead><tbody>'+L.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+X(x.username?'@'+x.username:'')+'</td><td>'+X(x.email)+'</td><td>'+X(x.status||'')+'</td><td>'+X(x.at?new Date(x.at).toLocaleDateString('en-PH'):'')+'</td></tr>'}).join('')+'</tbody></table></div>';
+  G('sb-csv').onclick=function(){csvDl('subscribers.csv',[['USERNAME','EMAIL','STATUS','JOINED']].concat(L.map(function(x){return [x.username||'',x.email,x.status||'',x.at?new Date(x.at).toISOString():'']})))}};
+ if(cached&&cached.length)show(cached,' (last loaded copy)');
+ G('sb-load').onclick=async function(){var s6=G('sb-st');s6.textContent='Loading…';s6.className='rm-st';
+  try{var r=await fetch('/.netlify/functions/broadcast',{method:'POST',headers:{'content-type':'application/json','x-owner-key':SS('accountax_ownerkey')||''},body:JSON.stringify({action:'list'})}),j={};try{j=await r.json()}catch(e){}
+   if(!r.ok)throw new Error(j.error||('server answered '+r.status));
+   var L=j.list||j.emails||(Array.isArray(j.subscribers)?j.subscribers:null);if(!L)throw new Error('the server did not send a list yet (broadcast needs an action "list")');
+   var a0=L.map(function(x){return typeof x==='string'?{email:x,status:''}:{email:x.email||x.e||'',username:x.username||'',status:(x.status==='confirmed'||x.confirmed===true||x.confirmedAt)?'confirmed':'pending',at:x.confirmedAt||x.at||x.created||x.joined}});
+   L=a0.filter(function(x){return x.status==='confirmed'&&x.email});var hid=a0.length-L.length;
+   LW('accountax_sublist',JSON.stringify(L));show(L,hid?' · '+hid+' still waiting for email confirmation (hidden)':'')}catch(e){s6.textContent=(/failed to fetch|networkerror|load failed/i.test(e.message)?'Not loaded: cannot reach the reminder server from '+location.origin+'. The Netlify functions are not deployed there (or this page is opened as a file).':'Not loaded: '+e.message+'. Enter your owner key under Reminders → Owner tools first.');s6.className='rm-st er'}}}
+/* --- BIR forms: uploaded copy + info in the side panel --- */
+var fsel='';
+window.fpx=function(code){
+ var fr=D.querySelector('#f-card .fr');if(!fr||!code)return;fsel=code;
+ D.querySelectorAll('#f-card .fi').forEach(function(e){e.classList.toggle('fxsel',e.dataset.fm===code)});
+ var img=UF[code];
+ fr.innerHTML='<div class="fpv"><div class="fpt">BIR Form '+X(code)+'</div>'+(img?'<img src="'+img+'" alt="BIR Form '+X(code)+'">':'<div class="fpm" id="fx-no">No form copy yet. Click the form title for details'+(OWN?' and to upload it.':'.')+'</div>')+'</div>';
+ if(!img){var f9=code.replace(/[^A-Za-z0-9-]+/g,'_'),im9=new Image(),n9=0;im9.alt='BIR Form '+code;im9.onload=function(){if(fsel!==code)return;var no=G('fx-no');if(no){no.replaceWith(im9)}};im9.onerror=function(){if(n9++===0)im9.src='forms/'+f9+'.jpg'};im9.src='forms/'+f9+'.png'}};
+D.addEventListener('mouseover',function(e){var i=e.target.closest&&e.target.closest('#f-card .fi[data-fm]');if(i&&i.dataset.fm!==fsel)fpx(i.dataset.fm)});
+D.addEventListener('focusin',function(e){var i=e.target.closest&&e.target.closest('#f-card .fi[data-fm]');if(i&&i.dataset.fm!==fsel)fpx(i.dataset.fm)});
+var nrm=function(x){return String(x).toUpperCase().replace(/[^A-Z0-9]/g,'')};
+function allCodes(){return Object.keys(FD).map(function(k){return FD[k]}).reduce(function(a,b){return a.concat(b)},[]).map(function(x){return x[0]})}
+function bulkBar(){var c=G('f-card');if(!c)return;var bar=G('fx-bulk');if(!bar){bar=D.createElement('div');bar.id='fx-bulk';bar.className='fo-box';bar.style.margin='16px 0';c.parentNode.insertBefore(bar,c)}
+ if(!OWN){bar.innerHTML='<b>Upload BIR forms</b><div>Owner only. <button class="btn g" id="fx-unlock">Unlock owner mode</button></div>';G('fx-unlock').onclick=ownerLogin;return}
+ bar.innerHTML='<b>Owner: upload BIR forms</b><div>Choose one or many PDFs/images. Name each file by its form code (for example <code>1701A.pdf</code>, <code>0619-E.png</code>) and it is matched automatically. PDFs use the first 4 pages.</div><input type="file" id="fx-b" multiple accept="application/pdf,image/*"><div><button class="btn g" id="fx-dl">Download my uploaded copies (to put in the forms/ folder for everyone)</button></div><div class="rm-st" id="fx-bs"></div>';
+ G('fx-b').onchange=async function(){var fl=[].slice.call(this.files),say=G('fx-bs'),ok=[],bad=[],nu=Object.assign({},UF),cs=allCodes();say.textContent='Processing…';say.className='rm-st';
+  for(var i=0;i<fl.length;i++){var f=fl[i],b=nrm(f.name.replace(/\.[^.]+$/,'')),code=cs.filter(function(c){return nrm(c)===b||nrm(c.split(' / ')[0])===b})[0];if(!code){bad.push(f.name);continue}
+   try{nu[code]=(f.type==='application/pdf'||/\.pdf$/i.test(f.name))?(await pdf2jpg(f)).url:await img2jpg(await rd(f));ok.push(code)}catch(e){bad.push(f.name)}}
+  if(ok.length&&!LW('accountax_forms',JSON.stringify(nu))){say.textContent='Browser storage is full. Upload fewer forms at a time.';say.className='rm-st er';return}
+  if(ok.length){UF=nu;ok.forEach(function(c){FIMG[c]=nu[c]});fpx(ok[0]);D.querySelectorAll('#f-card .fi').forEach(function(e){e.classList.toggle('fxsel',e.dataset.fm===ok[0])})}
+  say.textContent=(ok.length?'Uploaded: '+ok.join(', ')+'. ':'')+(bad.length?'Not matched (rename to the form code): '+bad.join(', '):'');say.className='rm-st '+(bad.length?'er':'ok')};
+ G('fx-dl').onclick=function(){Object.keys(UF).forEach(function(k,i){setTimeout(function(){var a=D.createElement('a');a.href=UF[k];a.download=k.replace(/[^A-Za-z0-9-]+/g,'_')+'.jpg';D.body.appendChild(a);a.click();a.remove()},i*350)})}}
+var rf3=renderF;renderF=function(){rf3.apply(this,arguments);var d=FD[ftab];fpx(d&&d[0]?d[0][0]:'')};
+var rc3=renderClients;renderClients=function(){rc3.apply(this,arguments);try{renderFs();renderRep()}catch(e){}};
+/* --- clicks for the new cards --- */
+D.addEventListener('click',function(e){var t=e.target,q=function(s){return t.closest&&t.closest(s)};var b;
+ if(b=q('[data-fsm]')){FS.m+=+b.dataset.fsm;if(FS.m<0){FS.m=11;FS.y--}if(FS.m>11){FS.m=0;FS.y++}renderFs();return}
+ if(b=q('[data-fst]')){var s=subBy(b.dataset.fk);if(s){s.setFiled(b.dataset.fi,!s.filed(b.dataset.fi));renderFs();renderRep()}return}
+ if(b=q('[data-fae]')){var s2=subBy(b.dataset.fk),a=s2&&s2.amt(b.dataset.fi),w=D.createElement('span');w.className='fs-ed';
+  w.innerHTML='<input type="number" min="0" step="0.01" class="fs-in" value="'+(isE(a)?'':X(a))+'" placeholder="0.00"><button class="btn" data-fas="1">Save</button><button class="btn g" data-faz="1">Zero</button>';
+  w.dataset.fk=b.dataset.fk;w.dataset.fi=b.dataset.fi;b.replaceWith(w);w.querySelector('input').focus();return}
+ if(b=q('[data-fas],[data-faz]')){var w2=b.closest('.fs-ed'),s3=subBy(w2.dataset.fk),inp=w2.querySelector('input'),v=b.dataset.faz?0:(inp.value.trim()===''?null:Math.max(0,parseFloat(inp.value)));
+  if(v!==null&&isNaN(v))return;if(s3){s3.setAmt(w2.dataset.fi,v);renderFs();renderRep()}return}
+ if(b=q('[data-rt]')){RP.tab=b.dataset.rt;renderRep()}});
+D.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('fs-in')){var s=e.target.parentNode.querySelector('[data-fas]');if(s)s.click()}});
+var origSO=setOwner;setOwner=function(on){origSO.apply(this,arguments);try{renderEm();renderFs();renderF()}catch(e){}try{renderGate()}catch(e){}};
+var hv=function(){try{renderUn();renderFs();renderRep();renderEm()}catch(e){}};addEventListener('hashchange',hv);hv();renderF();
 
 /* ---------- wire up ---------- */
 var navEl=document.querySelector('nav');
@@ -2164,9 +2382,10 @@ addEventListener('hashchange',function(){if(location.hash==='#reminders')renderR
 if(location.hash==='#reminders')renderRm();
 renderRm();
 /* first visit: ask for an email (again after 7 days if they said "Not now") */
-try{var qp=new URLSearchParams(location.search),tk=qp.get('sub');if(tk){LW('accountax_subtoken',tk);var em=qp.get('email');if(em&&!getSub())LW('accountax_sub',JSON.stringify({email:em,monthly:true,weekly:true,other:true,at:Date.now()}));history.replaceState(null,'',location.pathname+'#reminders');location.hash='#reminders';setTimeout(function(){toast('Email confirmed. Reminders are on.');renderRm()},500)}}catch(e){}
+try{var qp=new URLSearchParams(location.search),tk=qp.get('sub');if(tk){LW('accountax_subtoken',tk);LW('accountax_ok','1');var em=qp.get('email');if(em&&!getSub())LW('accountax_sub',JSON.stringify({email:em,monthly:true,weekly:true,other:true,at:Date.now()}));history.replaceState(null,'',location.pathname+'#reminders');location.hash='#reminders';setTimeout(function(){renderRm();welcomePop()},500)}}catch(e){}
+renderGate();
 setTimeout(function(){var q=getSub();if(q&&LS('accountax_subtoken'))pushSub(q)},4000);
 var skip=+LS('accountax_sub_skip')||0;
-if(!getSub()&&(!skip||Date.now()-skip>7*864e5))setTimeout(function(){if(!getSub())popup()},1400);
+if(!gateOn()&&!getSub()&&(!skip||Date.now()-skip>7*864e5))setTimeout(function(){if(!getSub()&&!gateOn())popup()},1400);
 })();
 </script></body></html>
